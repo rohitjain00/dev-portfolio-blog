@@ -1,4 +1,4 @@
-FROM ruby:3.2-bullseye
+FROM ruby:3.2-bookworm
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends nodejs \
