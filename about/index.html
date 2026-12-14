@@ -5,19 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="/dev-portfolio-blog/favicon.ico" type="image/x-icon" />
     
-    <meta
-    itemprop="description"
-    name="description"
-    content="
-        
-            
-        "
-    />
-    <title>
-      
-          About
-      
-    </title>
     <style>
       html {
         --primary-background-color: white;
@@ -25,6 +12,10 @@
         --primary-highlight-color: #eee;
         background: var(--primary-background-color);
         color: var(--primary-text-color);
+      }
+      html[data-theme$="-dark"] {
+        --primary-background-color: #181818;
+        --primary-text-color: #eee;
       }
       body {
         background: var(--primary-background-color);
