@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    dev-portfolio-blog (0.2.0)
+    dev-portfolio-blog (0.2.1)
       jekyll (~> 4.4)
       jekyll-feed (~> 0.17)
       jekyll-minifier (~> 0.2)
