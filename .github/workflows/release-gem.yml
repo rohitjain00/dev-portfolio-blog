@@ -1,0 +1,48 @@
+name: Release Gem
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2.0'
+          bundler-cache: true
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/js/script.js
+          node --check assets/js/theme.js
+
+      - name: Check blocked theme patterns
+        run: |
+          ! grep -R -n -E 'onload=|onchange=|onclick=|<a name=|id="#|font-size: 1 rem|page\.contenttype == project|my_disqus_shortname|url: johndoe|debug: true|media="none"' \
+            _layouts _includes assets _sass _config.yml README.md
+
+      - name: Build demo site
+        run: bundle exec jekyll build --baseurl /dev-portfolio-blog
+
+      - name: Build gem
+        run: gem build dev-portfolio-blog.gemspec
+
+      - name: Push gem to RubyGems
+        env:
+          GEM_HOST_API_KEY: ${{ secrets.RUBYGEMS_API_KEY }}
+        run: gem push dev-portfolio-blog-*.gem
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dev-portfolio-blog-*.gem
+          generate_release_notes: true
