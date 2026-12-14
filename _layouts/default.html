@@ -7,23 +7,6 @@
     {% if site.disqus.shortname and site.disqus.shortname != "" %}
     <link rel="dns-prefetch" href="https://{{ site.disqus.shortname }}.disqus.com">
     {% endif %}
-    <meta
-    itemprop="description"
-    name="description"
-    content="
-        {% if page.description %}
-            {{ page.description | truncate: 160 }}
-        {% else %}
-            {{ site.description | truncate: 160  }}
-        {% endif %}"
-    />
-    <title>
-      {%if page.title %}
-          {{ page.title }}
-      {% else %}
-          {{ site.title }}
-      {% endif %}
-    </title>
     <style>
       html {
         --primary-background-color: white;
@@ -31,6 +14,10 @@
         --primary-highlight-color: #eee;
         background: var(--primary-background-color);
         color: var(--primary-text-color);
+      }
+      html[data-theme$="-dark"] {
+        --primary-background-color: #181818;
+        --primary-text-color: #eee;
       }
       body {
         background: var(--primary-background-color);
@@ -55,8 +42,8 @@
 
     <!-- Dns Prefetch the google analytics -->
     {% if site.google_analytics and site.google_analytics != "" and site.google_analytics != "G-XXXXXXXXXX" %}
-    <link rel="dns-prefetch" href="www.googletagmanager.com">
-    <link rel="dns-prefetch" href="www.google-analytics.com">
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="https://www.google-analytics.com">
     {% endif %}
 
 

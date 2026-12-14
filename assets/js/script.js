@@ -12,10 +12,14 @@ function onLoad() {
       themeSelector.appendChild(opt);
   }
   themeSelector.addEventListener('change', toggleTheme);
-  const theme = localStorage.getItem('theme');
-  if (theme != null && themeMap[theme]) {
-    themeSelector.value = theme;
-    toggleTheme();
+  try {
+    const theme = localStorage.getItem('theme');
+    if (theme != null && themeMap[theme]) {
+      themeSelector.value = theme;
+      toggleTheme();
+    }
+  } catch (e) {
+    // ignore storage access errors
   }
 }
 
@@ -25,7 +29,11 @@ function toggleTheme() {
     return;
   }
   var themeName = themeSelector.value;
-  localStorage.setItem('theme', themeName);
+  try {
+    localStorage.setItem('theme', themeName);
+  } catch (e) {
+    // ignore storage access errors
+  }
   var element = document.documentElement;
   changeTheme(element, themeName);
 }
