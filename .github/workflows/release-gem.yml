@@ -42,7 +42,7 @@ jobs:
         run: gem push dev-portfolio-blog-*.gem
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: dev-portfolio-blog-*.gem
           generate_release_notes: true
